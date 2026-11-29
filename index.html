@@ -1505,7 +1505,7 @@ try{(function(){
     items.forEach(it=>{
       const card=el('div','gal-card'); card.appendChild(slider(it,by));
       card.appendChild(el('div','gal-title',it.title)); if(it.note) card.appendChild(el('div','gal-by',it.note)); else if(by) card.appendChild(el('div','gal-by','by '+by));
-      const btn=el('button','btn','Enquire about this print'); btn.type='button';
+      const btn=el('button','btn','Enquire to buy'); btn.type='button';
       btn.addEventListener('click',()=>{
         if(window.pfPrefill) window.pfPrefill('I would like to buy: '+it.title+(by?' by '+by:'')+'.');
         navigate('printing');
