@@ -951,6 +951,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
               <div id="pf-site" hidden class="field">
                 <label class="fl" for="pf-sitepick">Which print</label>
                 <input type="text" id="pf-sitepick" name="sitepick" placeholder="Title of the print">
+                <span class="pf-note">We will email you to confirm availability, price and delivery. For prints by photographers, we agree the print with the photographer first, so please allow a little time for a reply.</span>
               </div>
               <div id="pf-opts" hidden style="display:grid;gap:1.75rem">
                 <div class="row">
@@ -1378,7 +1379,8 @@ try{(function(){
     try{
       const res=await fetch('/',{method:'POST',body:new FormData(f)});
       if(!res.ok) throw new Error('status '+res.status);
-      status.textContent='Thank you. Your enquiry has been sent to TechTonePrints and we will reply by email.';
+      const em=v('email'); f.reset(); refresh(); sendBtn.disabled=false;
+      status.textContent='Thank you. Your enquiry has been sent to TechTonePrints. We will reply to '+em+' as soon as we can.'; window.scrollTo({top:f.getBoundingClientRect().top+window.scrollY-120,behavior:'smooth'});
       toast('Enquiry sent');
     }catch(err){
       status.textContent='Sorry, that did not send. Nothing has been received. Please use Open in my email app instead, or Copy enquiry and email it to '+EMAIL+'.';
@@ -1503,7 +1505,7 @@ try{(function(){
     items.forEach(it=>{
       const card=el('div','gal-card'); card.appendChild(slider(it,by));
       card.appendChild(el('div','gal-title',it.title)); if(it.note) card.appendChild(el('div','gal-by',it.note)); else if(by) card.appendChild(el('div','gal-by','by '+by));
-      const btn=el('button','btn','Enquire to buy'); btn.type='button';
+      const btn=el('button','btn','Enquire about this print'); btn.type='button';
       btn.addEventListener('click',()=>{
         if(window.pfPrefill) window.pfPrefill('I would like to buy: '+it.title+(by?' by '+by:'')+'.');
         navigate('printing');
