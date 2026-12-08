@@ -241,6 +241,15 @@ dd{margin:.15rem 0 0;color:var(--muted)}
 .tier-card .price-tiers li::before{display:none}
 .tier-card .price-tiers li span:last-child{color:var(--ink);font-weight:400}
 .tier-card .textlink{font-size:.9375rem}
+.tier-more{margin:0 0 1.1rem;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tier-more summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:.85rem 0;font-size:.9375rem;color:var(--ink)}
+.tier-more summary::-webkit-details-marker{display:none}
+.tier-more summary::after{content:"+";font-size:1.25rem;line-height:1;color:var(--accent-l)}
+.tier-more[open] summary::after{content:"\2212"}
+.tier-more-body{padding:0 0 1.1rem}
+.tier-card .tier-more .tier-sub:first-child{margin-top:.2rem}
+.tier-card .tier-more .price-tiers{margin-top:.2rem}
+.tier-card .tier-more .price-note{font-size:.8125rem;color:var(--muted);margin:1rem 0 0;line-height:1.5}
 .pkg-grid{grid-template-columns:repeat(2,1fr)}
 .tier-card>p.tier-cta{margin:1.4rem 0 0;font-size:.9375rem}
 @media (max-width:900px){.tier-grid{grid-template-columns:1fr;gap:2.25rem}}
@@ -715,18 +724,31 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
             <div class="tier-top"><h3>Trade Artwork</h3></div>
             <p class="tier-for">For when you know what you want</p>
             <p>Choose existing artwork directly from the TechTonePrints catalogue. You receive high resolution, print ready files with a commercial display licence.</p>
+            <details class="tier-more">
+              <summary>What is included and pricing</summary>
+              <div class="tier-more-body">
+                <p class="tier-sub">What is included</p>
             <ul>
               <li>High resolution, print ready files</li>
               <li>Commercial display licence</li>
               <li>Optional personalised sizing</li>
               <li>Optional production support</li>
             </ul>
+                <p class="tier-sub">Pricing</p>
+                <ul class="price-tiers"><li><span>1 artwork</span><span>£45</span></li><li><span>5 artworks</span><span>£175</span></li><li><span>10 artworks</span><span>£300</span></li></ul>
+                <p class="price-note">Printing and framing are priced separately. See Printing and framing below.</p>
+              </div>
+            </details>
             <p class="tier-cta"><a class="textlink" href="#contact">Enquire about Trade Artwork</a></p>
           </div>
           <div class="tier-card">
             <div class="tier-top"><h3>Curated Collections</h3></div>
             <p class="tier-for">For when you would like us to do the choosing</p>
             <p>Share photographs, a moodboard or a project brief. We source and recommend existing artwork that complements your interiors, saving you time and creating a coordinated collection for your space. From a three piece room edit to a ten piece property collection.</p>
+            <details class="tier-more">
+              <summary>What is included and pricing</summary>
+              <div class="tier-more-body">
+                <p class="tier-sub">What is included</p>
             <ul>
               <li>Review of your photos, moodboard or brief</li>
               <li>A recommended, coordinated selection</li>
@@ -734,12 +756,21 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
               <li>Print ready files at the agreed sizes</li>
               <li>Licence for your named project or property</li>
             </ul>
+                <p class="tier-sub">Pricing</p>
+                <ul class="price-tiers"><li><span>3 piece room edit</span><span>£195</span></li><li><span>6 pieces</span><span>£360</span></li><li><span>10 piece property collection</span><span>£550</span></li></ul>
+                <p class="price-note">Printing and framing are priced separately. See Printing and framing below.</p>
+              </div>
+            </details>
             <p class="tier-cta"><a class="textlink" href="#contact">Enquire about Curated Collections</a></p>
           </div>
           <div class="tier-card">
             <div class="tier-top"><h3>Bespoke Artwork</h3></div>
             <p class="tier-for">For a specific palette, style or space</p>
             <p>Existing artwork is adapted, or entirely new artwork is created, to match your colour palette, interior style, dimensions and creative requirements. Scope and pricing are agreed with you before work begins.</p>
+            <details class="tier-more">
+              <summary>What is included and pricing</summary>
+              <div class="tier-more-body">
+                <p class="tier-sub">What is included</p>
             <ul>
               <li>Creative brief and concept development</li>
               <li>Colour and composition tailored to your space</li>
@@ -747,18 +778,32 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
               <li>Print files and mockups</li>
               <li>Usage rights agreed in advance</li>
             </ul>
+                <p class="tier-sub">Pricing</p>
+                <ul class="price-tiers"><li><span>Adapting existing artwork</span><span>from £350</span></li><li><span>New artwork</span><span>from £750</span></li></ul>
+                <p class="price-note">Printing and framing are priced separately. See Printing and framing below.</p>
+              </div>
+            </details>
             <p class="tier-cta"><a class="textlink" href="#contact">Enquire about Bespoke Artwork</a></p>
           </div>
           <div class="tier-card">
             <div class="tier-top"><h3>Trade Partnerships</h3></div>
             <p class="tier-for">For businesses with recurring artwork needs</p>
             <p>An ongoing relationship for designers, stagers and hospitality businesses that need artwork regularly. Terms are agreed around your volume, for example prepaid credits or volume based pricing.</p>
+            <details class="tier-more">
+              <summary>What is included and pricing</summary>
+              <div class="tier-more-body">
+                <p class="tier-sub">What is included</p>
             <ul>
               <li>Preferential pricing</li>
               <li>Personalised sourcing</li>
               <li>Priority support</li>
               <li>Access to bespoke services</li>
             </ul>
+                <p class="tier-sub">Pricing</p>
+                <ul class="price-tiers"><li><span>Starter, prepaid credits per month</span><span>£150</span></li><li><span>Regular, prepaid credits per month</span><span>£300</span></li><li><span>High volume, prepaid credits per month</span><span>£600</span></li></ul>
+                <p class="price-note">Printing and framing are priced separately. See Printing and framing below.</p>
+              </div>
+            </details>
             <p class="tier-cta"><a class="textlink" href="#contact">Enquire about Trade Partnerships</a></p>
           </div>
         </div>
