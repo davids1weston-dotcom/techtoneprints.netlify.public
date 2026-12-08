@@ -338,6 +338,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
 .ph-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1.5rem;margin-top:2rem}
 .ph-card{display:grid;gap:.75rem;text-align:left;background:none;border:0;padding:0;cursor:pointer;color:var(--ink);font:inherit}
 .ph-card .gal-img{aspect-ratio:1/1}
+.gal-card .poster-box{margin-top:.75rem}
 .ph-card:hover .gal-title{text-decoration:underline}
 .ph-head{display:grid;grid-template-columns:11rem 1fr;gap:2rem;align-items:start;margin-top:1rem}
 .ph-head .gal-img{aspect-ratio:1/1;border-radius:50%}
@@ -1614,6 +1615,12 @@ try{(function(){
       {title:'The Garden Path', note:'Analogue, colour', imgs:['images/tyrone/garden-path.jpg']},
       {title:'On the Grind', note:'Analogue, colour', imgs:['images/tyrone/cafe-table.jpg']}
      ]}
+    ,{slug:'melanie-erhardt', name:'Melanie Erhardt', photo:'', tagline:'Founder of TechTonePrints',
+     bio:'Melanie is the founder of TechTonePrints. She is not a professional photographer, but she photographs the places she visits on her phone and edits each image herself. Every photograph here is shown with the poster print she made from it.',
+     works:[
+       {title:'The Royal Pavilion, Brighton', note:'Phone photograph, colour', imgs:['images/mell/royal-pavilion.jpg'], poster:'images/mell/pavilion-blue-poster.jpg', posterTitle:'Pavilion Blue'},
+       {title:'25 de Abril Bridge, Lisbon', note:'Phone photograph, colour', imgs:['images/mell/lisbon-bridge.jpg'], poster:'images/mell/portugal-red-poster.jpg', posterTitle:'Portugal Red'}
+     ]}
   ];
   const MYPRINTS=[
     {title:'Botanical Pots Trio', note:'Set of three', ratio:'2/3', imgs:['images/inhouse/botanical-1.jpg','images/inhouse/botanical-2.jpg']},
@@ -1693,6 +1700,7 @@ try{(function(){
     const g=el('div','gal-grid');
     items.forEach(it=>{
       const card=el('div','gal-card'); card.appendChild(slider(it,by));
+      if(it.poster){ const pb=imgBox(it.poster,'Poster print: '+(it.posterTitle||it.title),'',false); pb.style.aspectRatio='4/5'; pb.classList.add('zoomable','poster-box'); pb.addEventListener('click',()=>openLB({title:'Poster print: '+(it.posterTitle||it.title),imgs:[it.poster]},by,0)); card.appendChild(pb); card.appendChild(el('div','gal-by','Poster print: '+(it.posterTitle||it.title))); }
       card.appendChild(el('div','gal-title',it.title)); if(it.note) card.appendChild(el('div','gal-by',it.note)); else if(by) card.appendChild(el('div','gal-by','by '+by));
       const btn=el('button','btn','Enquire to buy'); btn.type='button';
       btn.addEventListener('click',()=>{
