@@ -250,6 +250,7 @@ dd{margin:.15rem 0 0;color:var(--muted)}
 .tier-card .tier-more .tier-sub:first-child{margin-top:.2rem}
 .tier-card .tier-more .price-tiers{margin-top:.2rem}
 .tier-card .tier-more .price-note{font-size:.8125rem;color:var(--muted);margin:1rem 0 0;line-height:1.5}
+.tier-card.tier-wide{grid-column:1/-1}
 .pkg-grid{grid-template-columns:repeat(2,1fr)}
 .tier-card>p.tier-cta{margin:1.4rem 0 0;font-size:.9375rem}
 @media (max-width:900px){.tier-grid{grid-template-columns:1fr;gap:2.25rem}}
@@ -736,7 +737,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
             </ul>
                 <p class="tier-sub">Pricing</p>
                 <ul class="price-tiers"><li><span>1 artwork</span><span>£45</span></li><li><span>5 artworks</span><span>£175</span></li><li><span>10 artworks</span><span>£300</span></li></ul>
-                <p class="price-note">Printing and framing are priced separately. See Printing and framing below.</p>
+                <p class="price-note">Printing and framing are priced separately. See Printing and Framing below.</p>
               </div>
             </details>
             <p class="tier-cta"><a class="textlink" href="#contact">Enquire about Trade Artwork</a></p>
@@ -758,7 +759,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
             </ul>
                 <p class="tier-sub">Pricing</p>
                 <ul class="price-tiers"><li><span>3 piece room edit</span><span>£195</span></li><li><span>6 pieces</span><span>£360</span></li><li><span>10 piece property collection</span><span>£550</span></li></ul>
-                <p class="price-note">Printing and framing are priced separately. See Printing and framing below.</p>
+                <p class="price-note">Printing and framing are priced separately. See Printing and Framing below.</p>
               </div>
             </details>
             <p class="tier-cta"><a class="textlink" href="#contact">Enquire about Curated Collections</a></p>
@@ -780,7 +781,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
             </ul>
                 <p class="tier-sub">Pricing</p>
                 <ul class="price-tiers"><li><span>Adapting existing artwork</span><span>from £350</span></li><li><span>New artwork</span><span>from £750</span></li></ul>
-                <p class="price-note">Printing and framing are priced separately. See Printing and framing below.</p>
+                <p class="price-note">Printing and framing are priced separately. See Printing and Framing below.</p>
               </div>
             </details>
             <p class="tier-cta"><a class="textlink" href="#contact">Enquire about Bespoke Artwork</a></p>
@@ -801,31 +802,36 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
             </ul>
                 <p class="tier-sub">Pricing</p>
                 <ul class="price-tiers"><li><span>Volume based pricing</span><span>Agreed with you</span></li><li><span>Rate</span><span>Below standard prices</span></li></ul>
-                <p class="price-note">Printing and framing are priced separately. See Printing and framing below.</p>
+                <p class="price-note">Printing and framing are priced separately. See Printing and Framing below.</p>
               </div>
             </details>
             <p class="tier-cta"><a class="textlink" href="#contact">Enquire about Trade Partnerships</a></p>
+          </div>
+          <div class="tier-card tier-wide" id="printing-framing">
+            <div class="tier-top"><h3>Printing and Framing</h3></div>
+            <p class="tier-for">For when you would like the finished piece</p>
+            <p>An extension to every package. Any artwork can be printed and framed up to A3 and delivered to UK addresses, ready to hang or hand to your client. Priced separately from the packages.</p>
+            <details class="tier-more">
+              <summary>What is included and pricing</summary>
+              <div class="tier-more-body">
+                <p class="tier-sub">What is included</p>
+                <ul>
+                  <li>Printed in the UK up to A3</li>
+                  <li>Wooden frame with glass or acrylic, or print only</li>
+                  <li>UK delivery, including straight to your client or property</li>
+                  <li>Larger sizes or delivery outside the UK explored through local printing options</li>
+                </ul>
+                <p class="tier-sub">Pricing</p>
+                <ul class="price-tiers"><li><span>A4 print</span><span>£22</span></li><li><span>A3 print</span><span>£34</span></li><li><span>A3 framed print</span><span>£90</span></li></ul>
+                <p class="price-note">Prices include UK delivery. Printing and framing are priced separately from the packages above.</p>
+              </div>
+            </details>
+            <p class="tier-cta"><a class="textlink" href="#/printing" data-goto="printing">Enquire about Printing and Framing</a></p>
           </div>
         </div>
         <p class="note">Every package can be complemented by original photography, commercial licensing and printing up to A3 in the UK where appropriate. <a class="textlink" href="#formats">See available formats and sizes</a></p>
       </div>
     </section>
-    <section class="section" id="printing-framing">
-      <div class="wrap">
-        <div class="head"><h2>Printing and framing</h2>
-        <p class="lede">Need the finished piece rather than the file? We can print and frame artwork up to A3, delivered to UK addresses.</p></div>
-        <div class="why-grid">
-          <div><h3>Printed up to A3</h3><p>Any artwork from the catalogue, printed at sizes up to A3 and ready to hang or hand over to your client.</p></div>
-          <div><h3>Framed or unframed</h3><p>Choose a print on its own or framed. Tell us the project and we will confirm the options that suit it.</p></div>
-          <div><h3>UK delivery</h3><p>Delivered to UK addresses, including straight to your client or property where that is easier.</p></div>
-          <div><h3>Larger or overseas</h3><p>Need something bigger than A3, or delivery outside the UK? We can explore local printing options with you.</p></div>
-        </div>
-        <div class="actions" style="margin-top:2rem;display:flex;gap:.75rem;flex-wrap:wrap">
-          <a class="btn" href="#/printing" data-goto="printing">Enquire about printing and framing</a>
-        </div>
-      </div>
-    </section>
-
     <section class="section" id="how-it-works">
       <div class="wrap">
         <div class="split">
