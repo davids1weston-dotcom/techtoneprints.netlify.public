@@ -251,6 +251,16 @@ dd{margin:.15rem 0 0;color:var(--muted)}
 .tier-card .tier-more .price-tiers{margin-top:.2rem}
 .tier-card .tier-more .price-note{font-size:.8125rem;color:var(--muted);margin:1rem 0 0;line-height:1.5}
 .tier-card.tier-wide{grid-column:1/-1}
+.cat-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin:2.5rem 0 1rem}
+.cat-tile{all:unset;box-sizing:border-box;display:block;cursor:pointer;color:var(--ink)}
+.cat-tile .cat-img{display:block;aspect-ratio:3/4;overflow:hidden;border-radius:14px;background:var(--line)}
+.cat-tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.cat-tile:hover img,.cat-tile:focus-visible img{transform:scale(1.04)}
+.cat-tile:focus-visible{outline:2px solid var(--accent-l);outline-offset:4px;border-radius:14px}
+.cat-tile .cat-name{display:block;margin-top:.7rem;font-size:1.0625rem}
+.cat-scroll{margin:1.5rem 0 3rem;color:var(--muted);font-size:.9375rem;text-align:center}
+#portfolio .filters{scroll-margin-top:5rem}
+@media(max-width:720px){.cat-tiles{grid-template-columns:repeat(2,1fr);gap:1rem}}
 .pkg-grid{grid-template-columns:repeat(2,1fr)}
 .tier-card>p.tier-cta{margin:1.4rem 0 0;font-size:.9375rem}
 @media (max-width:900px){.tier-grid{grid-template-columns:1fr;gap:2.25rem}}
@@ -503,6 +513,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
         <h2>Portfolio</h2>
         <p class="lede">A glimpse into our portfolio, a small selection from a wider, growing collection, each piece shown in a styled room. Open any piece to see its palette, styling direction and available files.</p>
       </div>
+      <div class="cat-tiles" id="cat-tiles">
+        <button type="button" class="cat-tile" data-cat="Organic &amp; Botanical"><span class="cat-img"><img data-from="rust-sun-leaves" alt=""></span><span class="cat-name">Organic &amp; Botanical</span></button>
+        <button type="button" class="cat-tile" data-cat="Architectural &amp; Textural"><span class="cat-img"><img data-from="concrete-fold" alt=""></span><span class="cat-name">Architectural &amp; Textural</span></button>
+        <button type="button" class="cat-tile" data-cat="Landscape &amp; Heritage"><span class="cat-img"><img data-from="courtyard-view" alt=""></span><span class="cat-name">Landscape &amp; Heritage</span></button>
+        <button type="button" class="cat-tile" data-cat="Contemporary"><span class="cat-img"><img data-from="rose-shadow" alt=""></span><span class="cat-name">Contemporary</span></button>
+        <a class="cat-tile" href="#/photographers" data-goto="photographers"><span class="cat-img"><img src="images/tyrone/barn-light.jpg" alt="" loading="lazy"></span><span class="cat-name">Photography</span></a>
+        <button type="button" class="cat-tile" data-cat="Coordinated Sets"><span class="cat-img"><img data-from="impasto-trio" alt=""></span><span class="cat-name">Coordinated Sets</span></button>
+      </div>
+      <p class="cat-scroll">Or scroll down to browse the whole portfolio.</p>
       <div class="filters" role="group" aria-label="Filter the collection">
         <div class="fgroup" data-group="cat"><span class="flabel">Category</span>
           <button class="chip-btn" aria-pressed="true" data-v="All">All</button>
@@ -1333,6 +1352,19 @@ $$('.fgroup').forEach(g=>{
     const b=e.target.closest('.chip-btn'); if(!b) return;
     $$('.chip-btn',g).forEach(x=>x.setAttribute('aria-pressed', x===b));
     filt[g.dataset.group]=b.dataset.v; applyFilters();
+  });
+});
+/* category tiles */
+$$('#cat-tiles img[data-from]').forEach(im=>{
+  const src=$('.work[data-id="'+im.dataset.from+'"] .work-open img');
+  if(src){ im.src=src.getAttribute('src'); }
+});
+$$('#cat-tiles .cat-tile[data-cat]').forEach(t=>{
+  t.addEventListener('click',()=>{
+    const g=$('.fgroup[data-group="cat"]');
+    $$('.chip-btn',g).forEach(x=>x.setAttribute('aria-pressed', x.dataset.v===t.dataset.cat));
+    filt.cat=t.dataset.cat; applyFilters();
+    const f=$('#portfolio .filters'); if(f) f.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'start'});
   });
 });
 /* screen router: landing / shop / trade feel like separate pages, not a scroll */
